@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liga Pro - Gestor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="bottom-nav">
+        <button onclick="showSection('tables')">📊 Tablas</button>
+        <button onclick="showSection('match')">🎮 Partido</button>
+        <button onclick="showSection('admin')">⚙️ Admin</button>
+    </nav>
+
+    <main id="app">
+        <section id="sec-tables" class="view">
+            <div class="card">
+                <h2 style="color:var(--primary)">🏆 Tabla de Posiciones</h2>
+                <table id="pos-table">
+                    <thead><tr><th>Equipo</th><th>PJ</th><th>Pts</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="card">
+                <h2 style="color:var(--primary)">⚽ Goleadores</h2>
+                <table id="goal-table">
+                    <thead><tr><th>Jugador</th><th>Equipo</th><th>Goles</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="sec-match" class="view" style="display:none">
+            <div class="score-card">
+                <div class="timer" id="timer">00:00</div>
+                <div class="flex-score">
+                    <div class="team">
+                        <input type="text" id="h-name" value="LOCAL">
+                        <div class="number" id="h-score">0</div>
+                    </div>
+                    <div class="vs">VS</div>
+                    <div class="team">
+                        <input type="text" id="a-name" value="VISITA">
+                        <div class="number" id="a-score">0</div>
+                    </div>
+                </div>
+                <button class="btn-main admin-only" id="timer-btn" onclick="toggleTimer()">INICIAR PARTIDO</button>
+            </div>
+
+            <div class="card admin-only">
+                <h3>Anotar Gol</h3>
+                <select id="player-select"></select>
+                <button class="btn-goal" onclick="recordGoal()">⚽ REGISTRAR GOL</button>
+            </div>
+            <div id="event-log" class="card"></div>
+            <button class="btn-finish admin-only" onclick="finalizeMatch()">TERMINAR PARTIDO</button>
+        </section>
+
+        <section id="sec-admin" class="view" style="display:none">
+            <div class="card">
+                <h2>Registrar Jugador</h2>
+                <input type="text" id="new-player" placeholder="Nombre del Crack">
+                <input type="text" id="new-team" placeholder="Nombre del Equipo">
+                <button class="btn-main" onclick="addPlayer()">Añadir a la Liga</button>
+            </div>
+            <button class="btn-danger" onclick="clearData()">BORRAR TODO EL TORNEO</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
